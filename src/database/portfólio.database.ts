@@ -1,60 +1,87 @@
-export const portfolioData = [
+import type { IconType } from "react-icons";
 
+export type PortfolioCategory =  "all" | "fullstack" | "frontend" | "backend" | "web3";
+
+export type Portfolio = {
+    name: string;
+    image: string;
+    alt: string;
+    aria: string;
+    title: string[];
+    description: string;
+    stacks: string[];
+    url: string;
+    repositories: string[];
+    categories: PortfolioCategory[];
+};
+
+export const portfolioCategories: { id: PortfolioCategory; label: string }[] = [
+    { id: "all", label: "Todos" },
+    { id: "fullstack", label: "Full Stack" },
+    { id: "frontend", label: "Front-end" },
+    { id: "backend", label: "Back-end" },
+    { id: "web3", label: "Web 3" },
+];
+
+export const portfolioDatabase: Portfolio[] = [
     {
-        id: 1,
-        image: "/images-portfolio/kenziehub.webp",
-        title: "Kenzie Hub",
-        description: 
-            "Projeto front-end que me fez virar a chave para o react, este projeto conta com a funcionalidade de cadastro e login ambos com verificação de senhas e os campos do formulário. Na area do usuário é possível adicionar uma tecnologia o seu nível desta categoria, sendo possível editar ou apagar as informações.",
-        details: [
-            "Faça login com os dados abaixo",
-            "Email: bart@mail.com",
-            "Senha: 1234567",
-            "Este projeto foi criado com react, vite, javascript, styled components, yup"
-        ],
-        category: "frontend",
-        url: "https://react-entrega-kenzie-hub-samirdourado.vercel.app/",
-        repo: "https://github.com/samirdourado/kenzie-hub-samirdourado"
-    },    
+        name: "Chácara dos sonhos",
+        image: "/portfolio-images/chacara-dos-sonhos.webp",
+        alt: "Chácara dos sonhos",
+        aria: "Chácara dos sonhos",
+        title: ["React ", "Tan Stack"],
+        description: "Landing page da Chácara dos Sonhos utilizando React.JS, Tan Stack, configuração de SEO.",
+        stacks: ["/skill-images/react.svg"],
+        url: "https://chacaradossonhos.com.br/",
+        repositories: ["https://github.com/samirdourado/chacara_dos_sonhos"],
+        categories: ["all", "frontend"],
+    },
     {
-        id: 2,
-        image: "/images-portfolio/hamburgueria2.webp",
-        title: "Hamburgueria",
-        description: 
-            "Projeto front-end feito com react com sistema de totem de hamburgueria contendo cadastro e login,onde pode comprar lanches e bebidas, pesquisa por produto ou categoria, carrinho de compras com display de quantidade e cálculo automático de valores.",
-        details: [
-            "Faça login com os dados abaixo",
-            "Email: teste@mail.com",
-            "Senha: 1234567",
-            "Este projeto foi criado com react, vite, javascript, typescript, styled components, yup"
-        ],
-        category: "frontend",
-        url: "https://hamburgueria-v2-samirdourado.vercel.app/",
-        repo: "https://github.com/samirdourado/hamburgueria-v2-samirdourado"
-    },    
+        name: "Dourado Comunicação",
+        image: "/portfolio-images/dourado-comunicacao.webp",
+        alt: "Dourado Comunicação",
+        aria: "Dourado Comunicação",
+        title: ["Next.js ", "CI/CD"],
+        description: "Site da Dourado Comunicação, deploy na vercel usando esteira de CI, testes automatizados, configuração de SEO.",
+        stacks: ["/skill-images/nextjs.svg"],
+        url: "https://www.douradocomunicacao.com.br/",
+        repositories: ["https://github.com/samirdourado/douradocomunicacao"],
+        categories: ["all", "frontend"],
+    },
     {
-        id: 7,
-        image: "/images-portfolio/casaadesive.webp",
-        title: "Casa Adesive",
-        description: "Este projeto é o re-desenvolvimento do site da Casa Adesive, sim este é um projeto real. Este é um site institucional com um mini blog embutido.",
-        details: [
-            "A Casa Adesive é um empresa de envelopamento e decoração, posso dizer que são mestres nos que fazem, deixando tudo que eles tocam com cara de produto novo que acabou de sair da caixa!",            
-            "Este projeto foi criado utilizando Next.JS, Typescript, Javascript, Sass, e recursos do React."
-        ],
-        category: "frontend",
-        url: "https://casa-adesive.vercel.app/",
-        repo: "https://github.com/samirdourado/casa_adesive"
-    },    
+        name: "Battle Log",
+        image: "/portfolio-images/battle-log.webp",
+        alt: "Battle Log",
+        aria: "Battle Log",
+        title: ["Next.js ", "Context API"],
+        description: "Projeto Next.js para mostrar a lista do ranking da temporada atual do jogo Axie Infinity consumindo a API da Mavis Hub API.",
+        stacks: ["/skill-images/nextjs.svg"],
+        url: "https://battlelog-blond.vercel.app/",
+        repositories: ["https://github.com/samirdourado/battlelog"],
+        categories: ["all", "frontend"],
+    },
     {
-        id: 8,
-        image: "/images-portfolio/starwars.webp",
-        title: "Star Wars",
-        description: "Este foi um teste técnico que fiz para mostrar as habilidades em consumo de api. A api utilizada foi do Star Wars, era para listar os planetas e fazer com que seus dados fossem exibidos em tela. ",
-        details: [
-            "Esse teste foi realizado utilizando next js, Sass para estilização, styled components para os icones e photoshop para fazer a imagem do planeta caso um planeta não fosse encontrado.",
-        ],
-        category: "frontend",
-        url: "https://starwars-pesquisa-planetaria.vercel.app/",
-        repo: "https://github.com/samirdourado/starwars"
-    },    
+        name: "Pinata",
+        image: "/portfolio-images/pinata.webp",
+        alt: "Pinata",
+        aria: "Pinata",
+        title: ["Hackthon ", "Solana"],
+        description: "Projeto feito para o Hackathon da Super Team Brasil, junto com o Colosseum, desenvolvi este projeto com vibe coding iniciando usando o Gemini por chat, após fim dos créditos continuei com o Claude Code, foi utilizado Next.js no Front-End, Rust no Back-end e na escrita dos Smart Contracts",
+        stacks: ["/skill-images/nextjs.svg"],
+        url: "https://pinata-zeta.vercel.app/",
+        repositories: ["https://github.com/samirdourado/pinata"],
+        categories: ["all", "frontend", "backend", "web3", "fullstack"],
+    },
+    {
+        name: "Casa Adesive",
+        image: "/portfolio-images/casa-acesive.webp",
+        alt: "Casa Adesive",
+        aria: "Casa Adesive",
+        title: ["LP + ", "Blog"],
+        description: "Projeto de Landing Page com Blog utilizando react-router.",
+        stacks: ["/skill-images/react.svg"],
+        url: "https://casaadesive.vercel.app/",
+        repositories: ["https://github.com/samirdourado/casa_adesive"],
+        categories: ["all", "frontend"],
+    },
 ]
