@@ -77,6 +77,21 @@ export const PortfolioPage = () => {
                       <strong className="font-bold">
                         {portfolio.title[1]}
                       </strong>
+                      {portfolio.tech_images ? (
+                        <figure className="flex justify-center items-center gap-2">
+                          {portfolio.tech_images.map((tech) => (
+                            <Image
+                              key={tech}
+                              src={tech}
+                              alt=""
+                              width={20}
+                              height={20}
+                            />
+                          ))}
+                        </figure>
+                      ) : (
+                        <></>
+                      )}
                     </figcaption>
                   </figure>
                 </li>
