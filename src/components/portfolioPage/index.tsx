@@ -4,15 +4,29 @@ import {
   portfolioCategories,
   PortfolioCategory,
   portfolioDatabase,
-} from "@/database/portfólio.database";
+  Portfolio,
+} from "@/database/portfolio.database";
 import Image from "next/image";
 import { useState } from "react";
+import { PortfolioModal } from "../portfolioModal";
 
 export const PortfolioPage = () => {
   const [active, setActive] = useState<PortfolioCategory>("all");
-  const visible = portfolioDatabase.filter((portfolio) =>
-    portfolio.categories.includes(active),
+  const [selectedProject, setSelectedProject] = useState<Portfolio | null>(
+    null,
   );
+
+  const visible = portfolioDatabase
+    .filter(
+      (portfolio) =>
+        active === "all" || portfolio.categories.includes(active),
+    )
+    .sort((a, b) => b.id - a.id);
+
+  const portfolioModal = (id: number) => {
+    const project = portfolioDatabase.find((portfolio) => portfolio.id === id);
+    setSelectedProject(project ?? null);
+  };
 
   return (
     <main className="w-full bg-brand3 flex flex-col justify-center items-center px-gutter xl:px-0 pt-[40px]">
@@ -57,9 +71,10 @@ export const PortfolioPage = () => {
             >
               {visible.map((portfolio, i) => (
                 <li
-                  key={portfolio.name}
+                  key={portfolio.id}
                   style={{ animationDelay: `${i * 60}ms` }}
                   className="animate-card-in group cursor-pointer motion-reduce:animate-none"
+                  onClick={() => portfolioModal(portfolio.id)}
                 >
                   <figure className="relative m-0 h-60 w-full overflow-hidden rounded-2xl bg-neutral-900">
                     <Image
@@ -100,6 +115,10 @@ export const PortfolioPage = () => {
           )}
         </div>
       </section>
+      <PortfolioModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </main>
   );
 };
